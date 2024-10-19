@@ -24,6 +24,9 @@ CafeLAutomation utilizes a modular monolithic architecture, integrating several 
 - **Discord** for daily communication and report processing
 - **Cloud API** for report analysis and data extraction
 
+![image](https://github.com/user-attachments/assets/b75e35ce-41b8-4e19-9d48-ddf50440ee46)
+
+
 ## Navigation
 Below you will find key sections of this wiki that provide detailed information about different aspects of the project architecture.
 
