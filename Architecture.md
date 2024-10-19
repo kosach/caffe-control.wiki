@@ -1,19 +1,3 @@
-# Welcome to the CafeLAutomation Wiki!
-
-Embrace the elegance of French charm in our automation solution, designed to enhance every aspect of your cafe's operations.
-
-This project is an online implementation designed to streamline and automate various operations of our cafe, enhancing efficiency and accuracy for both employees and management.
-
-## Why is this project beneficial?
-It simplifies the processes involving transactions, inventory management, bonus calculations, and sales predictions. Our employees can effortlessly track orders, manage inventory, and process transactions, while the system calculates bonuses, predicts sales, and integrates seamlessly with external tools like Google Sheets and Discord.
-
-## Key Features
-- **Atlas Functions API**: The system includes an API built using MongoDB Atlas Functions, allowing seamless integration and efficient serverless function execution for data processing and retrieval.
-- **Poster Integration**: Poster sends transaction hooks to our endpoint hosted on MongoDB Atlas. This stores all transaction data securely and allows for easy retrieval when needed.
-- **Google Sheets Synchronization**: Data from the MongoDB database is used to calculate employee bonuses, salaries, and generate sales forecasts using Google Sheets.
-- **Sales Forecasting**: The system uses historical transaction data to generate sales predictions, helping management make informed decisions about inventory and staffing.
-- **Discord Integration**: The system listens to a Discord channel daily to extract reports. These reports are then processed via a cloud API, returning an array of objects that are pushed to Poster and logged as inventory adjustments.
-
 ## Architecture Overview
 - **Atlas Functions API**: CafeLAutomation makes use of MongoDB Atlas Functions to create serverless APIs, allowing efficient interaction with the database without the need for dedicated backend servers. This architecture supports scalability and reduces management overhead.
   
