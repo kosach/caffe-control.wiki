@@ -1,12 +1,24 @@
 ## Architecture Overview
 
+Here is the architectural diagram that represents the components and actors involved in CafeLAutomation:
+
+![image](https://github.com/user-attachments/assets/43d121c7-2642-4b50-b506-9ce268974443)
+
+
+Below is the architectural diagram that represents the components and actors involved in CafeLAutomation.
+
+- **Actors Diagram**: The system architecture includes Employees, Owners, and Managers, each interacting with different components of CafeLAutomation.
+  - **Employees**: Interact with Poster for transaction handling and inventory adjustments.
+  - **Managers**: Access MongoDB Atlas and Google Sheets to oversee inventory, monitor sales data, and manage staff bonuses.
+  - **Owners**: Utilize Google Sheets and MongoDB Atlas to track overall performance, access sales forecasts, and ensure business health.
+
 - **Atlas Functions API**: CafeLAutomation makes use of MongoDB Atlas Functions to create serverless APIs, allowing efficient interaction with the database without the need for dedicated backend servers. This architecture supports scalability and reduces management overhead.
 
 CafeLAutomation utilizes a modular monolithic architecture, integrating several third-party services and leveraging a combination of cloud technologies and communication protocols to automate daily cafe operations.
 
-- **Poster & MongoDB Atlas**: Poster acts as the point of sale (POS) system, which sends transaction hooks to an endpoint hosted on MongoDB Atlas. MongoDB Atlas is a comprehensive cloud service that serves as the main data storage for all transactions and provides additional features such as serverless functions, triggers, and visualizations, allowing for efficient and secure access as well as enhanced automation capabilities.
+- **Poster & MongoDB Atlas**: Poster acts as the point of sale (POS) system, which both sends data to and receives requests from MongoDB Atlas. MongoDB Atlas serves as the main data storage for all transactions, as well as a central component that communicates with Poster for data synchronization and other operations, allowing for efficient and secure access.
 
-- **Google Sheets Integration**: Google Sheets is used as a tool for calculating employee bonuses, salaries, and sales forecasts. The MongoDB database stores all necessary data, which is then synced to Google Sheets for easy financial analysis and forecasting.
+- **Google Sheets Integration**: Google Sheets is used solely for receiving data from MongoDB Atlas to calculate employee bonuses, salaries, and generate sales forecasts. MongoDB Atlas stores all necessary data, which is then synced to Google Sheets for easy financial analysis and forecasting.
 
 - **Discord Integration**: The system utilizes Discord as a communication tool for daily report extraction. Each day, reports are automatically fetched from a designated Discord channel, processed through a cloud API, and converted into actionable data for inventory management.
 
@@ -23,9 +35,6 @@ CafeLAutomation utilizes a modular monolithic architecture, integrating several 
 - **Google Sheets** for financial calculations and forecasts
 - **Discord** for daily communication and report processing
 - **Cloud API** for report analysis and data extraction
-
-![image](https://github.com/user-attachments/assets/b75e35ce-41b8-4e19-9d48-ddf50440ee46)
-
 
 ## Navigation
 Below you will find key sections of this wiki that provide detailed information about different aspects of the project architecture.
