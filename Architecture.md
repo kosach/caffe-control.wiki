@@ -32,6 +32,23 @@ CafeLAutomation utilizes a modular monolithic architecture, integrating several 
 - **Discord** for daily communication and report processing
 - **Cloud API** for report analysis and data extraction
 
+## Concurrency Patterns Usage in CafeLAutomation
+
+Below are the concurrency patterns used in the CafeLAutomation project to ensure efficient operation and task management:
+
+### Worker-Queue Pattern
+- **Where Used**: During the processing of messages from the Discord channel. Reports are added to a queue, and a worker (thread) takes on the task of processing data via Claude API.
+- **Benefits**: Balances the number of tasks and available workers, especially when processing daily reports from Discord.
+
+### Producer-Consumer Pattern
+- **Where Used**: In scenarios where data is transferred between different systems, such as Discord, Claude API, Poster, and MongoDB Atlas.
+- **Benefits**: Ensures efficient distribution of tasks between producers (such as Discord generating data) and consumers (such as Poster handling inventory deductions).
+
+### Thread Pool Pattern
+- **Where Used**: During processing requests to MongoDB Atlas or executing parallel requests to Claude API.
+- **Benefits**: Reduces overhead costs of creating new threads and allows reusing existing threads, enhancing system performance.
+
+
 ## Navigation
 Below you will find key sections of this wiki that provide detailed information about different aspects of the project architecture.
 
