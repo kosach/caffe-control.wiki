@@ -22,35 +22,9 @@ Employees handle transactions using the Poster POS system, and the transaction d
 3. **Sales Data Analysis**: The stored transaction data is used for generating sales reports and making business decisions.
 
 ### Sequence Diagram for Handle Transactions
-```plaintext
-title Handle Transactions Process
+![image](https://github.com/user-attachments/assets/fa05284e-3279-4826-9582-13eb7d45e339)
 
-actor Employee
-Employee->Poster: Initiate transaction
-Poster->Atlas: Store transaction data
-Atlas->Google Sheets: Send data for sales analysis
-```
-
-## 3. Manage Inventory Use Case
-
-Employees and managers manage inventory through Poster POS, and inventory updates are reflected in MongoDB Atlas for accuracy.
-
-1. **Inventory Update**: The employee or manager updates inventory in Poster.
-2. **Data Synchronization**: Poster sends inventory updates to MongoDB Atlas.
-3. **Inventory Tracking**: The inventory data is tracked and monitored for discrepancies or trends.
-
-### Sequence Diagram for Manage Inventory
-```plaintext
-title Manage Inventory Process
-
-actor Employee
-actor Manager
-Employee->Poster: Update inventory
-Manager->Poster: Update inventory
-Poster->Atlas: Sync inventory data
-```
-
-## 4. View Sales Forecast Use Case
+## 3. View Sales Forecast Use Case
 
 Owners view sales forecasts based on the historical transaction data stored in MongoDB Atlas.
 
@@ -59,16 +33,10 @@ Owners view sales forecasts based on the historical transaction data stored in M
 3. **Report Viewing**: The owner views the sales forecast report.
 
 ### Sequence Diagram for View Sales Forecast
-```plaintext
-title View Sales Forecast Process
+![image](https://github.com/user-attachments/assets/e8a7a2ae-5ec4-4bfd-8840-ad982b13422b)
 
-actor Owner
-Owner->Atlas: Request sales forecast
-Atlas->Google Sheets: Retrieve and process sales data
-Google Sheets->Owner: Display sales forecast
-```
 
-## 5. Manage Staff Bonuses Use Case
+## 4. Manage Staff Bonuses Use Case
 
 Managers manage staff bonuses based on sales data analyzed in Google Sheets.
 
@@ -77,14 +45,8 @@ Managers manage staff bonuses based on sales data analyzed in Google Sheets.
 3. **Bonus Distribution**: The calculated bonuses are distributed accordingly.
 
 ### Sequence Diagram for Manage Staff Bonuses
-```plaintext
-title Manage Staff Bonuses Process
+![image](https://github.com/user-attachments/assets/14cc4481-b8f5-4955-adf5-d358335ddd7c)
 
-actor Manager
-Atlas->Google Sheets: Send sales data
-Google Sheets->Manager: Calculate bonuses
-Manager->Manager: Distribute bonuses
-```
 
 These diagrams provide a visual representation of the core use cases for CafeLAutomation, highlighting the roles of employees, managers, and owners in the system.
 
