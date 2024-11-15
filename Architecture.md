@@ -48,6 +48,143 @@ Below are the concurrency patterns used in the CafeLAutomation project to ensure
 - **Where Used**: During processing requests to MongoDB Atlas or executing parallel requests to Claude API.
 - **Benefits**: Reduces overhead costs of creating new threads and allows reusing existing threads, enhancing system performance.
 
+# Data Model ER Diagram for CafeLAutomation
+
+Below is the Data Model Entity-Relationship (ER) Diagram and the description of entities used in the CafeLAutomation project, along with the data classification and retention policy.
+
+## 1. ER Diagram Description
+
+The ER diagram for CafeLAutomation represents key entities and their relationships to provide a structured view of the data used in the project.
+
+### Main Entities:
+1. **Employee**: Represents the employees who perform tasks such as handling transactions, managing inventory, and interacting with the system.
+   - **Attributes**: `employee_id`, `name`, `role`, `contact_info`, `employment_date`
+
+2. **Manager**: Represents managers who have access to data related to inventory, sales, and employee performance.
+   - **Attributes**: `manager_id`, `name`, `department`, `contact_info`, `managed_employees`
+
+3. **Owner**: Represents the owner(s) of the cafe who can access sales forecasts and track the overall business.
+   - **Attributes**: `owner_id`, `name`, `contact_info`, `business_overview`
+
+4. **Inventory**: Represents the products and items stored in the cafe.
+   - **Attributes**: `item_id`, `item_name`, `quantity`, `unit_price`, `last_updated`
+
+5. **Transaction**: Represents the financial transactions processed by employees through Poster POS.
+   - **Attributes**: `transaction_id`, `employee_id`, `date`, `amount`, `items_purchased`
+
+6. **SalesForecast**: Represents sales forecast reports generated using historical data.
+   - **Attributes**: `forecast_id`, `date_generated`, `forecast_period`, `projected_sales`
+
+7. **Bonus**: Represents bonuses calculated for employees based on their performance and sales.
+   - **Attributes**: `bonus_id`, `employee_id`, `amount`, `calculation_date`
+
+8. **DiscordReport**: Represents data extracted from Discord, used to make inventory adjustments.
+   - **Attributes**: `report_id`, `date_extracted`, `processed_data`, `status`
+
+### Relationships:
+- **Employee** manages **Inventory** and performs **Transactions**.
+- **Manager** oversees **Inventory** and calculates **Bonuses**.
+- **Owner** reviews **SalesForecast**.
+- **Transaction** involves **Inventory** items.
+- **DiscordReport** influences **Inventory** updates.
+
+## 2. Data Classification and Data Retention Policy
+
+CafeLAutomation employs different data classification types and retention periods based on the sensitivity and usage of the data. Below is the classification of entities based on the data retention policy:
+
+### Data Classification
+- **Personal Data**: Contains personally identifiable information (PII) such as `Employee` and `Manager` attributes (`name`, `contact_info`).
+- **Business Data**: Includes business-related information like `Transaction` and `Inventory` details. This data is used for day-to-day operations and forecasting.
+- **Analytical Data**: Includes `SalesForecast` and `Bonus` data used for analysis and improving the business.
+
+### Data Retention Policy
+1. **Employee Data**: Retained for up to **7 years** after an employee leaves the company, in compliance with legal and tax requirements.
+2. **Transaction Data**: Retained for **5 years** for audit purposes and legal requirements.
+3. **Inventory Data**: Retained for **2 years** to ensure accurate stock management and to support forecasting.
+4. **Sales Forecast Data**: Retained for **1 year** to analyze trends and predict sales more accurately.
+5. **Discord Report Data**: Retained for **6 months** since it is used for short-term inventory adjustments.
+6. **Bonus Data**: Retained for **1 year** for performance tracking and compliance purposes.
+
+### Data Model ER Diagram Representation
+The ER diagram includes entities such as `Employee`, `Manager`, `Owner`, `Transaction`, `Inventory`, `SalesForecast`, `Bonus`, and `DiscordReport`. These entities are connected via relationships that define how they interact with each other, enabling efficient data management and flow.
+
+Below is a sample ER diagram for the project:
+
+```plaintext
+title CafeLAutomation Data Model ER Diagram
+
+entity Employee {
+  employee_id: PK
+  name
+  role
+  contact_info
+  employment_date
+}
+
+entity Manager {
+  manager_id: PK
+  name
+  department
+  contact_info
+  managed_employees
+}
+
+entity Owner {
+  owner_id: PK
+  name
+  contact_info
+  business_overview
+}
+
+entity Inventory {
+  item_id: PK
+  item_name
+  quantity
+  unit_price
+  last_updated
+}
+
+entity Transaction {
+  transaction_id: PK
+  employee_id: FK
+  date
+  amount
+  items_purchased
+}
+
+entity SalesForecast {
+  forecast_id: PK
+  date_generated
+  forecast_period
+  projected_sales
+}
+
+entity Bonus {
+  bonus_id: PK
+  employee_id: FK
+  amount
+  calculation_date
+}
+
+entity DiscordReport {
+  report_id: PK
+  date_extracted
+  processed_data
+  status
+}
+
+Employee -> Transaction: "performs"
+Employee -> Inventory: "manages"
+Manager -> Inventory: "oversees"
+Manager -> Bonus: "calculates"
+Owner -> SalesForecast: "reviews"
+Transaction -> Inventory: "involves"
+DiscordReport -> Inventory: "influences"
+```
+
+You can use this diagram to illustrate the entities, their attributes, and the relationships between them in the CafeLAutomation project. The data classification and retention policy help in managing data privacy and ensuring compliance with legal requirements.
+
+
 
 ## Navigation
 Below you will find key sections of this wiki that provide detailed information about different aspects of the project architecture.
