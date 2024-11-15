@@ -184,7 +184,16 @@ DiscordReport -> Inventory: "influences"
 
 You can use this diagram to illustrate the entities, their attributes, and the relationships between them in the CafeLAutomation project. The data classification and retention policy help in managing data privacy and ensuring compliance with legal requirements.
 
+# Resiliency Model for CafeLAutomation
 
+The resiliency model of CafeLAutomation ensures that the system can continue to function effectively in the presence of disruptions, such as hardware failures, software bugs, or unexpected load spikes. It includes:
+
+- **Redundancy**: Critical components like MongoDB Atlas and Poster POS have redundant backups and failover mechanisms to ensure high availability.
+- **Automatic Failover**: In case of component failure (e.g., a database instance going down), failover mechanisms are activated automatically.
+- **Monitoring and Alerting**: All critical components are continuously monitored for performance issues, and alerts are triggered if thresholds are crossed.
+- **Data Replication**: MongoDB Atlas is configured with replication to ensure data is available even in case of failure.
+
+This resiliency model is key to maintaining the robustness and availability of CafeLAutomation, ensuring smooth operation even in the face of potential disruptions.
 
 ## Navigation
 Below you will find key sections of this wiki that provide detailed information about different aspects of the project architecture.
