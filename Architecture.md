@@ -1,7 +1,9 @@
 ## Architecture Overview
 
-Here is the architectural diagram that represents the components and actors involved in CafeLAutomation:
-![image](https://github.com/user-attachments/assets/43d121c7-2642-4b50-b506-9ce268974443)
+Deployment Model:
+<img width="997" alt="image" src="https://github.com/user-attachments/assets/bc9667c4-fbba-4b8c-943b-52de0c9f2b2e">
+
+
 Below is the architectural diagram that represents the components and actors involved in CafeLAutomation.
 - **Actors Diagram**: The system architecture includes Employees, Owners, and Managers, each interacting with different components of CafeLAutomation.
   - **Employees**: Interact with Poster for transaction handling and inventory adjustments.
