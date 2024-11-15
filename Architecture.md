@@ -48,7 +48,7 @@ Below are the concurrency patterns used in the CafeLAutomation project to ensure
 - **Where Used**: During processing requests to MongoDB Atlas or executing parallel requests to Claude API.
 - **Benefits**: Reduces overhead costs of creating new threads and allows reusing existing threads, enhancing system performance.
 
-# Data Model ER Diagram for CafeLAutomation
+# Data Model ER Diagram
 
 Below is the Data Model Entity-Relationship (ER) Diagram and the description of entities used in the CafeLAutomation project, along with the data classification and retention policy.
 
