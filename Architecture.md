@@ -195,6 +195,39 @@ The resiliency model of CafeLAutomation ensures that the system can continue to 
 - **Monitoring and Alerting**: All critical components are continuously monitored for performance issues, and alerts are triggered if thresholds are crossed.
 - **Data Replication**: MongoDB Atlas is configured with replication to ensure data is available even in case of failure.
 
+# Critical Infrastructure Dependencies (CID) Diagram
+
+<img width="736" alt="image" src="https://github.com/user-attachments/assets/6f100401-9f42-48bf-9295-270a9acbdc2f">
+
+
+The CID diagram represents the key dependencies between critical components of the CafeLAutomation project. It includes the following elements:
+
+- **MongoDB Atlas**: The primary database for storing transactions and other system data.
+- **Poster POS**: The point-of-sale system that stores all financial transactions in MongoDB Atlas.
+- **Claude API**: A cloud function that processes messages received from **Discord** and sends them to MongoDB for further use.
+- **Discord Channel**: A channel used by employees to send write-off information, which is then processed by Claude API.
+- **Kafka (Message Queue)**: Used for queuing messages to be processed by Claude API, ensuring flexible and reliable data processing.
+- **Spark (Data Analytics)**: Analyzes data from MongoDB to generate sales forecasts and other analytical reports.
+- **Users (Employee/Manager/Owner)**: Interact with the system through Poster POS, performing essential operations.
+
+This diagram shows how data moves between different systems and which components are critical for CafeLAutomation to function effectively.
+
+# Reliability, Maintainability, Availability (RMA) Diagram
+
+<img width="656" alt="image" src="https://github.com/user-attachments/assets/fbec6bc1-7812-456c-a104-c1cb18c3056a">
+
+The RMA diagram demonstrates how reliability, maintainability, and availability are ensured for the components of the CafeLAutomation system:
+
+- **MongoDB Atlas**: Used to store essential data with regular backups to ensure high reliability.
+- **Poster POS**: Operates through a **Load Balancer** to provide high availability, helping to minimize downtime in case of increased load or network issues.
+- **Cloudwatch (Monitoring and Alerts)**: Constantly monitors the state of MongoDB and Poster, sending alerts in case of issues to allow quick resolution.
+- **Automated Backups**: Ensures regular data backups from MongoDB for reliable recovery in case of failure.
+- **Kafka (Message Queue)**: Messages are duplicated for backup storage, reducing the risk of data loss.
+- **Spark (Data Analytics)**: Data is analyzed and written back to MongoDB to keep analytical data up to date.
+
+This diagram highlights the components and mechanisms that help maintain reliable operation, quickly resolve issues, and ensure data availability for the business.
+
+
 This resiliency model is key to maintaining the robustness and availability of CafeLAutomation, ensuring smooth operation even in the face of potential disruptions.
 
 ## Navigation
