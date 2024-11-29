@@ -227,6 +227,41 @@ The RMA diagram demonstrates how reliability, maintainability, and availability 
 
 This diagram highlights the components and mechanisms that help maintain reliable operation, quickly resolve issues, and ensure data availability for the business.
 
+# Resiliency: RMA Workbook for CafeLAutomation
+
+## Interactions
+
+| Interaction ID | From              | To               | Description                                                                                             |
+|----------------|-------------------|------------------|---------------------------------------------------------------------------------------------------------|
+| 1              | Employee          | Discord Channel  | Employee sends write-off data via Discord channel.                                                      |
+| 2              | Discord Channel   | Cloud API        | The Cloud API processes messages received from Discord.                                                 |
+| 3              | Cloud API         | MongoDB Atlas    | Cloud API stores processed write-off data in MongoDB Atlas.                                             |
+| 4              | Employee          | Poster POS       | Employee performs transactions through Poster POS.                                                      |
+| 5              | Poster POS        | MongoDB Atlas    | Poster POS saves transaction data to MongoDB Atlas.                                                     |
+| 6              | MongoDB Atlas     | Spark            | MongoDB Atlas sends data to Spark for analytics and forecasting.                                        |
+| 7              | Kafka             | Cloud API        | Kafka queues messages, which are then processed by Cloud API for inventory adjustments.                 |
+| 8              | Cloudwatch        | MongoDB Atlas    | Cloudwatch monitors the status of MongoDB Atlas for potential issues.                                   |
+| 9              | Cloudwatch        | Poster POS       | Cloudwatch monitors the availability and performance of Poster POS.                                     |
+| 10             | Load Balancer     | Poster POS       | Load Balancer distributes incoming requests evenly across Poster POS instances to ensure high uptime.  |
+
+## Possible Failures and Responses
+
+| Interaction ID | Possible Failure                      | Description                                                                 | Response/Triggered Action                                                       |
+|----------------|---------------------------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 1              | Invalid write-off data                | Employee sends incorrect or incomplete write-off data to Discord.          | Log invalid data; notify employee to resend correct data.                       |
+| 2              | Network connectivity issue            | Discord messages fail to reach Cloud API due to connectivity issues.       | Retry after delay; log network failure.                                         |
+| 3              | API processing failure                | Cloud API fails to process incoming data from Discord.                     | Log error; notify development team; return error response to Discord.           |
+| 4              | Database write failure                | Unable to save processed data to MongoDB Atlas.                            | Retry write operation with exponential backoff; log error.                      |
+| 5              | Transaction data inconsistency        | Incorrect transaction data is sent from Poster POS to MongoDB Atlas.       | Log data inconsistency; notify relevant staff for manual correction.            |
+| 6              | Spark analytics job failure           | Spark fails to analyze data due to incorrect input format or system error. | Log error details; retry job; notify data analyst if retry fails.               |
+| 7              | Kafka message loss                    | Messages are lost in Kafka queue due to broker failure.                    | Enable message replication; retry message processing; log broker failure.       |
+| 8              | Monitoring alert not triggered        | Cloudwatch fails to detect a critical MongoDB Atlas issue.                 | Review monitoring setup; run diagnostics to identify missed alerts.             |
+| 9              | Load Balancer failure                 | Load Balancer fails to distribute requests to Poster POS instances.        | Failover to backup Load Balancer; log failure; notify IT staff.                 |
+| 10             | High load on Poster POS               | Poster POS becomes overloaded due to high traffic.                         | Trigger auto-scaling event; notify manager of increased load.                   |
+
+This **Resiliency: RMA Workbook** provides detailed information on system interactions, possible points of failure, and corresponding actions for maintaining the reliability, maintainability, and availability of the CafeLAutomation system.
+
+
 
 This resiliency model is key to maintaining the robustness and availability of CafeLAutomation, ensuring smooth operation even in the face of potential disruptions.
 
