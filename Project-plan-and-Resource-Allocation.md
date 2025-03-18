@@ -4,13 +4,91 @@
 
 **Timeline with Tasks :**
 
- * Week 1-2: Setting goals, indentifying problems and constrains. Team formation. Budgeting. Time expenditure.
- * Week 3: Define system architecture and design database structure.
- * Week 4: API integrations (Poster, Google Sheets, Discord).
- * Week 5-6: Develop frontend interface for employees and managers.
- * Week 7-8: Implement sales forecasting and bonus calculation features.
- * Week 9-10: Testing and debugging.
- * Week 11: Final review and deployment.
+ **Week 1-2: Planning and Preparation (01.01.2025 - 14.01.2025)**
+
+Tasks:
+
+* Set project goals and success metrics. (Both)
+
+* Identify potential problems and constraints. (Both)
+
+* Create a budget and time expenditure plan. (Both)
+
+Deadline: 14.01.2025.
+ 
+**Week 3: System Architecture and Database Design (15.01.2025 - 21.01.2025)**
+
+Tasks:
+
+* Define system architecture (frontend, backend, APIs). (Full-stack developer)
+
+* Design database structure (ER diagrams, tables, relationships). (Data & security engineer)
+
+Deadline: 21.01.2025
+ 
+**Week 4: API Integrations (22.01.2025 - 28.01.2025)**
+
+Tasks:
+
+* Integrate Poster API. (Full-stack developer)
+
+* Integrate Google Sheets API. (Full-stack developer)
+
+* Integrate Discord API. (Full-stack developer)
+
+* Ensure API security and data encryption. (Data & security engineer)
+
+Deadline: 28.01.2025
+ 
+**Week 5-6: Frontend Development (29.01.2025 - 11.02.2025)**
+
+Tasks:
+
+* Develop employee interface. (Full-stack developer)
+
+* Develop manager dashboard. (Full-stack developer)
+
+* Implement UI/UX design. (Full-stack developer)
+
+* Ensure secure data handling and user authentication. (Data & security engineer)
+
+Deadline: 11.02.2025
+
+ **Week 7-8: Advanced Features Implementation (12.02.2025 - 25.02.2025)**
+
+Tasks:
+
+* Develop sales forecasting algorithms. (Data & security engineer)
+
+* Implement bonus calculation logic. (Data & security engineer)
+
+* Integrate forecasting and bonus features into the frontend. (Data & security engineer)
+
+Deadline: 25.02.2025
+ 
+**Week 9-10: Testing and Debugging (26.02.2025 - 11.03.2025)**
+
+Tasks:
+
+* Conduct unit and integration testing. (Full-stack developer)
+
+* Perform security testing and vulnerability checks. (Data & security engineer)
+
+* Debug and fix issues. (Both)
+
+Deadline: 11.03.2025
+
+ **Week 11: Final Review and Deployment (12.03.2025 - 18.03.2025)**
+
+Tasks:
+
+* Conduct final system review. (Both)
+
+* Deploy the system. (Full-stack developer)
+
+* Provide documentation and post-launch support. (Both)
+
+Deadline: 18.03.2025
 
 **Dependencies:**
 
