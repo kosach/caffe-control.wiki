@@ -90,6 +90,7 @@ Tasks:
 
 Deadline: 18.03.2025
 
+![](https://github.com/kosach/caffe-control/blob/main/gant.png)
 
 **Dependencies:**
 
