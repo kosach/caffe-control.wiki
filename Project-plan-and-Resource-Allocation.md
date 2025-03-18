@@ -98,6 +98,11 @@ Deadline: 18.03.2025
 * Frontend development requires completion of database structure and backend logic.
 * Testing can only begin once core functionalities are developed.
 
+**Network Diagram**
+
+![](https://github.com/kosach/caffe-control/blob/main/network.png)
+
+
 **Allocate Human, Financial, and Technological Resources**
 
 ***
