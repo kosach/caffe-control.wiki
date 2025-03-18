@@ -90,6 +90,7 @@ Tasks:
 
 Deadline: 18.03.2025
 
+
 **Dependencies:**
 
 * Backend development depends on API integrations (Poster, Google Sheets, Discord).
