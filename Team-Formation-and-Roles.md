@@ -2,7 +2,9 @@ We operate under the condition that only the founders of this project will work 
 ***
 
 
-**Full-Stack Developer & Project manager**
+**Full-Stack Developer & Project manager - Andrii Kosach**
+
+Availability - 15-20 hours per week
 
 Responsibilities:
 
@@ -12,7 +14,7 @@ Responsibilities:
 * Manages MongoDB Atlas, Poster API, and Google Sheets integration.
 * Handles deployments, infrastructure, and CI/CD pipelines.
 
-Required Skills:
+Skills:
 
 
 * JavaScript (JSON data structuring and handling)
@@ -24,7 +26,9 @@ Required Skills:
 ***
 
 
-**Data & Security Engineer**
+**Data & Security Engineer - Mariia Lytvyniuk**
+
+Availability - 15-20 hours per week
 
 Responsibilities:
 
@@ -34,7 +38,7 @@ Responsibilities:
 * Works on improving database queries and system performance.
 * Assists in testing, debugging, and ensuring system reliability.
 
-Required Skills:
+Skills:
 
 * Data analysis (Python – Pandas, NumPy)
 * Database security and optimization (MongoDB, SQL)
