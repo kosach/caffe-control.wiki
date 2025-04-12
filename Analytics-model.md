@@ -1,4 +1,4 @@
-**Functional Metrics Table**
+##**Functional Metrics Table**
 
 ***
 
@@ -18,7 +18,7 @@
 |12.| Error Rate| Percentage of failed transactions or operations.|Error Type, Timestamp|All actors interact with the system.|Detect system reliability issues and prioritize fixes.|
 
 
-**Funnels**
+##**Funnels**
 
 ***
 
