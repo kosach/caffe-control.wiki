@@ -2,7 +2,8 @@
 
 
 
-### Objective: Automate and streamline cafe operations by integrating transaction processing, inventory management, sales forecasting, and employee bonus calculations.
+### Objective:
+ Automate and streamline cafe operations by integrating transaction processing, inventory management, sales forecasting, and employee bonus calculations.
 
 ### Problems to Solve:
 
