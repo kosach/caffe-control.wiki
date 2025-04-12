@@ -1,6 +1,5 @@
 ## Develop a Project Schedule
 
-***
 
 ### Timeline with Tasks 
 
