@@ -3,18 +3,16 @@
 ***
 This page contains all non-functional requirements of this project. They describe how the system performs certain actions, focusing on the system’s quality attributes rather than specific behaviors. These often define system constraints or characteristics related to performance, security, usability, etc.
 
-**Usability**
+## Usability
 
-***
 
 | №  | Non-Functional Requirement Description |
 | -- | ---------------------------------- |
 | 1. | The system should be intuitive and user-friendly, ensuring that employees, managers, and owners can easily navigate their respective interfaces. |
 | 2. | A simple user interface (UI) must be provided, especially for employees dealing with transactions and inventory updates. |
 
-**Security**
+## Security
 
-***
 
 | №  | Non-Functional Requirement Description |
 | -- | ---------------------------------- |
@@ -22,9 +20,8 @@ This page contains all non-functional requirements of this project. They describ
 | 2. | Sensitive data like sales figures and employee bonuses must be accessible only to managers and owners. |
 | 3. | Communication with MongoDB Atlas should be encrypted (using SSL) to protect data integrity and confidentiality. |
 
-**Perfomance**
+## Perfomance
 
-***
 
 | №  | Non-Functional Requirement Description |
 | -- | ---------------------------------- |
@@ -32,9 +29,8 @@ This page contains all non-functional requirements of this project. They describ
 | 2. | Queries to MongoDB Atlas must return responses within 2 seconds to maintain efficiency. |
 | 3. | Data synchronization between Google Sheets and the system must happen automatically every 10 minutes to reflect real-time updates. |
 
-**Scalability**
+## Scalability
 
-***
 
 | №  | Non-Functional Requirement Description |
 | -- | ---------------------------------- |
@@ -42,9 +38,8 @@ This page contains all non-functional requirements of this project. They describ
 | 2. | It must be able to scale across multiple stores or locations as the business grows. |
 
 
-**Availability**
+## Availability
 
-***
 
 | №  | Non-Functional Requirement Description |
 | -- | ---------------------------------- |
@@ -52,9 +47,8 @@ This page contains all non-functional requirements of this project. They describ
 | 2. | Backup and disaster recovery measures must be in place, with daily backups of the MongoDB Atlas data and weekly snapshots of Google Sheets. |
 
 
-**Maintainability**
+## Maintainability
 
-***
 
 | №  | Non-Functional Requirement Description |
 | -- | ---------------------------------- |
