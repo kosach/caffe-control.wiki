@@ -1,6 +1,5 @@
-##**Functional Metrics Table**
+## Functional Metrics Table
 
-***
 
 |№ | Metric | Description | Dimensions | Related Functional Requirement | Use case |
 |--|--------|-------------|------------|--------------------------------|----------|
@@ -18,11 +17,10 @@
 |12.| Error Rate| Percentage of failed transactions or operations.|Error Type, Timestamp|All actors interact with the system.|Detect system reliability issues and prioritize fixes.|
 
 
-##**Funnels**
+## Funnels
 
-***
 
-**Funnel 1: Sales Process**
+### Funnel 1: Sales Process
 
 Objective: Evaluate the efficiency of the sales process.
 
@@ -35,7 +33,7 @@ Steps and Metrics:
 
 Use Case: Identifying bottlenecks in the sales process or areas where employees might need further training.
 
-**Funnel 2: Inventory Management Efficiency**
+### Funnel 2: Inventory Management Efficiency
 
 Objective: Assess how effectively inventory is managed.
 
