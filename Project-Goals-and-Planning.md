@@ -2,10 +2,10 @@
 
 
 
-### Objective:
+### Objective
  Automate and streamline cafe operations by integrating transaction processing, inventory management, sales forecasting, and employee bonus calculations.
 
-### Problems to Solve:
+### Problems to Solve
 
 * Manual transaction tracking leads to inefficiencies.
 * Inventory adjustments require manual intervention, increasing errors.
@@ -13,7 +13,7 @@
 * Sales forecasting lacks historical data analysis.
 * No centralized system for integrating external tools (Poster, Google Sheets, Discord).
 
-### Expected Outcomes:
+### Expected Outcomes
 
 * A fully automated system for transaction processing and inventory adjustments.
 * Seamless integration with Google Sheets for financial calculations.
