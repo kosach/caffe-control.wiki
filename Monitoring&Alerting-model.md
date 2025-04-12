@@ -1,6 +1,5 @@
-**Monitoring table**
+## Monitoring table
 
-***
 |№| Metric | Description| Dimensions| Infrastructure Resourse| Collection Method | Use Case|
 |-|--------|------------|------------|----------------------|----------------------|---------|
 |1.| CPU Usage| Percentage of CPU utilization across servers.|Server ID, Timestamp| Application Servers| System monitoring tools (e.g., Prometheus, Grafana).| Detect CPU bottlenecks and optimize resource allocation.|
@@ -14,7 +13,7 @@
 |9.| Database Connection Count|Number of active connections to the database.|Timestamp|Database Servers|MongoDB Atlas monitoring or custom queries.|Ensure the database is not overloaded by too many connections.|
 |10.| Data Synchronization Latency|Time taken to sync data between Google Sheets and MongoDB Atlas.|Timestamp|Application Servers, External Integrations|Custom monitoring using logs and integration timestamps.|Identify delays in synchronization and ensure real-time updates.|
 
-**Alerting Table**
+## Alerting Table
 
 ***
 
