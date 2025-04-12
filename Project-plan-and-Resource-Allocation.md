@@ -1,8 +1,8 @@
-**Develop a Project Schedule**
+## Develop a Project Schedule
 
 ***
 
-**Timeline with Tasks :**
+### Timeline with Tasks 
 
  **Week 1-2: Planning and Preparation (01.01.2025 - 14.01.2025)**
 
@@ -92,26 +92,25 @@ Deadline: 18.03.2025
 
 ![](https://github.com/kosach/caffe-control/blob/main/gant.png)
 
-**Dependencies:**
+### Dependencies
 
 * Backend development depends on API integrations (Poster, Google Sheets, Discord).
 * Frontend development requires completion of database structure and backend logic.
 * Testing can only begin once core functionalities are developed.
 
-**Network Diagram**
+### Network Diagram
 
 ![](https://github.com/kosach/caffe-control/blob/main/network.png)
 
 
-**Allocate Human, Financial, and Technological Resources**
+## Allocate Human, Financial, and Technological Resources
 
-***
-**Human Resources:**
+### Human Resources
 
 * Andrii: Full-Stack Development & Project managemening ( development, integration).
 * Mariia: Data & Security Engineering (data handling, security, performance).
 
-**Technological Resources:**
+### Technological Resources
 
 * MongoDB Atlas for database storage.
 * Google Sheets API for financial calculations.
@@ -119,7 +118,7 @@ Deadline: 18.03.2025
 * Discord API for daily report extraction.
 * Development Tools: Version control (Git), code editor, CI/CD pipelines, cloud infrastructure for hosting.
 
-**Financial Resources:**
+## Financial Resources
 
 * API Subscription Fees: Poster, Google Sheets integration services.
 * Tooling Costs: Potential licenses or subscriptions for development tools (if needed).
