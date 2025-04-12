@@ -124,7 +124,6 @@ Deadline: 18.03.2025
 
 **Establish a Budget with Associated Costs**
 
-***
 * Poster (Business): 30$ per month.
 * Discord: 10$ per month.
 * Spark: 60$ per year.
