@@ -23,12 +23,12 @@
 
 ## Identify Target Audience and Stakeholders
 
-### Target Audience:
+### Target Audience
 * Cafe employees (order tracking, inventory updates).
 * Managers (sales analysis, financial tracking).
 * Business owners (profitability insights, forecasting).
 
-### Key Stakeholders:
+### Key Stakeholders
 * Cafe owners and management team.
 * (Employees handling transactions and inventory.
 * Technical team managing the system and integrations.)
@@ -37,14 +37,14 @@
 ## Assess Project Constraints
 
 
-### Technical Constraints:
+### Technical Constraints
 * JSON-based data handling (no external programming languages like Python).
 * Reliance on external services (Poster API, Google Sheets, Discord API).
 
-### Operational Constraints:
+### Operational Constraints
 * Ensuring data security and integrity within MongoDB Atlas.
 * Adapting to changes in external API structures.
 
-### Time Constraints:
+### Time Constraints
 * Need for phased implementation to ensure system stability.
 * Regular updates and testing to maintain seamless operations.
