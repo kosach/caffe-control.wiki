@@ -121,8 +121,8 @@
 | TC-099 | Theme persists after reload | Set theme | Reload keeps theme |
 | TC-100 | Session timeout redirect | Idle user for long | Redirects to login |
 ### Defect List
-|ID|Title|Description|Precondiion|Severity|Module|
-|-|-|-|-|-|
+|ID|Description|Precondition|Expected Outcome|Severity|Module|
+|-|-|-|-|-|-|
 | D-001 | Login form accepts empty fields | User is on login page | Form submits without warning | High | UI/Auth |
 | D-002 | Weak passwords allowed | User attempts registration | No warning shown | High | Auth |
 | D-003 | Alerts remain untranslated | Trigger an error message | Message appears in English | Medium | UI |
