@@ -1,6 +1,6 @@
 ## Manual Test Suite
 ### Authentication
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-001 | Verify login with valid credentials | User has an account | User logs in successfully |
 | TC-002 | Verify login with wrong password | User has an account | Error message shown |
@@ -18,7 +18,7 @@
 | TC-014 | Redirection after logout | User logs out | Redirected to login page |
 | TC-015 | Prevent session hijacking | Session is reused elsewhere | Access denied |
 ### GraphQL Operations
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-016 | Execute valid GraphQL query | User is authenticated | Correct data returned |
 | TC-017 | Query without authentication | User is logged out | Access denied message |
@@ -36,7 +36,7 @@
 | TC-029 | Invalid enum in mutation | Wrong enum sent | Error returned |
 | TC-030 | Query under load | Many users query data | Acceptable response time |
 ### HTTP Endpoints
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-031 | GET request to valid endpoint | User sends GET | 200 OK and correct data |
 | TC-032 | POST request with valid payload | User submits data | 201 Created returned |
@@ -54,7 +54,7 @@
 | TC-044 | Unauthorized API request | Send without token | 401 Unauthorized |
 | TC-045 | Enforce HTTPS | User tries HTTP | Redirect to HTTPS or reject |
 ### MongoDB Integration
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-046 | Insert document to MongoDB | Valid document | Document saved |
 | TC-047 | Insert invalid MongoDB document | Missing required field | Validation error |
@@ -72,7 +72,7 @@
 | TC-059 | Insert duplicate _id | Reuse existing ID | Conflict error |
 | TC-060 | Insert large document (near 16MB) | Large doc sent | Insert succeeds or size error |
 ### Functions & Triggers
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-061 | Insert triggers Realm function | New record added | Trigger executes |
 | TC-062 | Update triggers Realm function | Modify existing doc | Update trigger fires |
@@ -90,7 +90,7 @@
 | TC-074 | Conditional logic in function | Pass condition true/false | Correct branch executes |
 | TC-075 | Check return types in function | Execute different outputs | Correct type returned |
 ### Data Sync & Replication
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-076 | Sync local changes to remote | Make change offline | Sync pushes update |
 | TC-077 | Remote update syncs locally | Update on server | Local reflects change |
@@ -103,7 +103,7 @@
 | TC-084 | Auto-sync interval test | Enable auto-sync | Syncs occur at correct intervals |
 | TC-085 | Encrypted sync traffic | Sniff sync traffic | Data is encrypted |
 ### UI/UX Functionality
-|ID|Test Case Description|Precondition|Expected Outcome|
+|ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
 | TC-086 | Login form loads correctly | Page is loaded | All elements visible |
 | TC-087 | Input validation on form | Enter bad input | Warnings shown |
@@ -121,7 +121,7 @@
 | TC-099 | Theme persists after reload | Set theme | Reload keeps theme |
 | TC-100 | Session timeout redirect | Idle user for long | Redirects to login |
 ### Defect List
-|ID|Title|Description|Severity|Module|
+|ID|Title|Description|Precondiion|Severity|Module|
 |-|-|-|-|-|
 | D-001 | Login form accepts empty fields | User is on login page | Form submits without warning | High | UI/Auth |
 | D-002 | Weak passwords allowed | User attempts registration | No warning shown | High | Auth |
