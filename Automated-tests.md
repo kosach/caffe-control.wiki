@@ -8,7 +8,7 @@ Tests have been written using Node.js and the Jest testing framewor
 `
 
 3. Configure Jest
- `"scripts": {
+ ```"scripts": {
  "test": "jest"
  }
-`
+```
