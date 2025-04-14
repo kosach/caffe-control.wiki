@@ -1,4 +1,4 @@
-## Manual Test Suite
+
 ### Authentication
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
