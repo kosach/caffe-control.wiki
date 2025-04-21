@@ -1,153 +1,172 @@
 
-### Authentication
+### Poster Sync
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-001 | Verify login with valid credentials | User has an account | User logs in successfully |
-| TC-002 | Verify login with wrong password | User has an account | Error message shown |
-| TC-003 | Login with non-existing user | No such account exists | "User not found" displayed |
-| TC-004 | Check session token creation | User logs in | Token is stored securely |
-| TC-005 | Token expiration test | User remains idle | Session times out |
-| TC-006 | Login with empty fields | User opens login form | Validation errors shown |
-| TC-007 | Validate email format on login | User enters invalid email | Email format error shown |
-| TC-008 | Verify password minimum length | User enters short password | Warning displayed |
-| TC-009 | Forgot password functionality | User clicks "Forgot password" | Reset link is sent |
-| TC-010 | Login after password reset | User resets password | Login works with new password |
-| TC-011 | Multiple failed logins | User fails repeatedly | Account is temporarily locked |
-| TC-012 | Login on multiple devices | User logs in on phone & desktop | Sessions persist in both |
-| TC-013 | Logout clears session | User clicks logout | Token/session is removed |
-| TC-014 | Redirection after logout | User logs out | Redirected to login page |
-| TC-015 | Prevent session hijacking | Session is reused elsewhere | Access denied |
-### GraphQL Operations
+|TC-001|Sync inventory from Poster|Poster credentials are configured|Inventory data is updated successfully|
+|TC-002|Poster product not mapped|Poster ID not in local config|Item is skipped or flagged|
+|TC-003|Poster API rate limit|Poster rate limit exceeded|Retry or error is logged|
+|TC-004|Poster token expired|API returns 401|Refresh or error reported|
+|TC-005|Empty Poster response|Poster returns empty array|No changes or warning logged|
+|TC-006|Partial sync from Poster|Poster sync returns 50%|Only received data is processed|
+|TC-007|Poster sync with no changes|Poster and local stock match|No update needed|
+|TC-008|Poster item ID with whitespace|ID has trailing spaces|Trimmed or error handled|
+|TC-009|Poster API timeout|No response within 10s|Retry logic or timeout error|
+|TC-010|Sync with missing stock ID|Stock config incomplete|Sync skips or logs issue|
+
+### Statistics & Sales
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-016 | Execute valid GraphQL query | User is authenticated | Correct data returned |
-| TC-017 | Query without authentication | User is logged out | Access denied message |
-| TC-018 | Malformed GraphQL query | User submits broken syntax | Syntax error shown |
-| TC-019 | Request non-existent field | User queries missing property | "Field not found" error |
-| TC-020 | Validate query response structure | Valid query sent | Expected JSON structure returned |
-| TC-021 | Missing required param in mutation | Mutation missing param | Validation error shown |
-| TC-022 | GraphQL pagination test | User requests paginated data | Paginated result returned |
-| TC-023 | Apply GraphQL filter | Query with filter param | Only matching items returned |
-| TC-024 | Test sorting in GraphQL query | Query with sort param | Sorted data returned |
-| TC-025 | Update profile via mutation | Authenticated user | Profile is updated |
-| TC-026 | Unauthorized mutation attempt | User not logged in | Access denied |
-| TC-027 | Nested queries support | Query with nested objects | Nested data returned correctly |
-| TC-028 | Mutation returns updated object | Mutation executed | Updated object in response |
-| TC-029 | Invalid enum in mutation | Wrong enum sent | Error returned |
-| TC-030 | Query under load | Many users query data | Acceptable response time |
-### HTTP Endpoints
+|TC-011|Generate sales statistics|Sales data is available|Statistics are returned without error|
+|TC-012|Empty stats data|No sales data for period|Returns empty statistics|
+|TC-013|Large sales dataset|Stats include 10,000 entries|Results computed correctly|
+|TC-014|Non-numeric sales value|Sales contain string|Function handles or logs error|
+|TC-015|Stat merge across months|Merge from Jan to Feb|Totals remain correct|
+|TC-016|Timezone mismatch|Poster returns UTC|Stats adjust to local time|
+|TC-017|Invalid sales category|Wrong category tag|Totals still correct|
+|TC-018|Stats with duplicate entries|Same sale appears twice|Deduplicated properly|
+|TC-019|Sales with null values|Null entries in stats|Handled or skipped|
+|TC-020|Sorted stats descending|Stats are sorted|Highest to lowest|
+### Bonus Calculation
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-031 | GET request to valid endpoint | User sends GET | 200 OK and correct data |
-| TC-032 | POST request with valid payload | User submits data | 201 Created returned |
-| TC-033 | PUT request to update record | Resource exists | 200 OK and updated record |
-| TC-034 | DELETE request with valid ID | User deletes item | 204 No Content returned |
-| TC-035 | Missing headers in request | Send request without headers | 400 Bad Request |
-| TC-036 | Invalid endpoint URL | Access non-existent endpoint | 404 Not Found |
-| TC-037 | Simulate request timeout | Server hangs | Timeout error shown |
-| TC-038 | CORS configuration test | Cross-origin request sent | Request allowed |
-| TC-039 | Send payload >1MB | Oversized request sent | 413 Payload Too Large |
-| TC-040 | Use unsupported HTTP method | Use PATCH where not allowed | 405 Method Not Allowed |
-| TC-041 | Check content-type returned | Make API call | Response is JSON |
-| TC-042 | Input validation on POST | Send invalid fields | 422 Unprocessable Entity |
-| TC-043 | Rate-limiting enforcement | Rapid repeated requests | 429 Too Many Requests |
-| TC-044 | Unauthorized API request | Send without token | 401 Unauthorized |
-| TC-045 | Enforce HTTPS | User tries HTTP | Redirect to HTTPS or reject |
-### MongoDB Integration
+|TC-021|Calculate employee bonuses|Bonus config and stats exist|Correct bonuses are computed|
+|TC-022|Invalid bonus percent|Bonus config has string value|Handled gracefully|
+|TC-023|Zero bonus percent|All employees have 0%|All bonuses are 0|
+|TC-024|Bonus exceeds max cap|High sales and percent|Bonus capped as configured|
+|TC-025|Custom bonus override|Employee has override value|Custom value used|
+|TC-026|Negative bonus percent|Negative value used|Validation error or ignored|
+|TC-027|Missing bonus config field|Config missing `percent`|Function uses default or errors|
+|TC-028|Multiple bonus tiers|Tiered logic applied|Highest applicable tier used|
+|TC-029|Partial bonus configuration|Some employees missing data|Default or skip applied|
+|TC-030|Bonus config is malformed JSON|Corrupted config file|Parse error caught|
+
+### Scheduling
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-046 | Insert document to MongoDB | Valid document | Document saved |
-| TC-047 | Insert invalid MongoDB document | Missing required field | Validation error |
-| TC-048 | Find with simple filter | Existing record queried | Result returned |
-| TC-049 | Find by ID | Valid ObjectID given | Document returned |
-| TC-050 | Invalid ID in query | Use wrong ObjectID | Error or empty result |
-| TC-051 | Update existing document | Valid update operation | Changes applied |
-| TC-052 | Update non-existing ID | ID not in DB | No changes made |
-| TC-053 | Delete document by ID | Existing doc | Document deleted |
-| TC-054 | Compound filter query | Filter on 2 fields | Matches returned |
-| TC-055 | Insert nested document | Nested structure provided | Insert succeeds |
-| TC-056 | Use indexed query | Query on indexed field | Fast result |
-| TC-057 | Field projection test | Query with specific fields | Only selected fields returned |
-| TC-058 | Aggregation pipeline execution | Run pipeline stages | Result calculated correctly |
-| TC-059 | Insert duplicate _id | Reuse existing ID | Conflict error |
-| TC-060 | Insert large document (near 16MB) | Large doc sent | Insert succeeds or size error |
-### Functions & Triggers
+|TC-031|Generate weekly schedule|Schedule config exists|Schedule is generated correctly|
+|TC-032|Shift ends before it starts|Schedule has invalid time|Function throws error|
+|TC-033|Missing shiftTimes.json|Schedule is generated|Default or error is triggered|
+|TC-034|Roles missing from schedule|Config lacks roles|Error or empty slots returned|
+|TC-035|Duplicate schedule entries|Schedule input repeated|No duplicates in result|
+|TC-036|Zero shifts scheduled|Empty shift config|No schedule generated|
+|TC-037|Multiple roles per shift|Employee with 2 roles|Schedule handles assignment|
+|TC-038|Schedule on public holiday|Holiday in calendar|Empty or altered schedule returned|
+|TC-039|Edit shift mid-week|Change shift manually|Saved and updated properly|
+|TC-040|Double-booked shifts allowed|Two people same shift|Warning or restrict logic applies|
+
+### Discord Reporting
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-061 | Insert triggers Realm function | New record added | Trigger executes |
-| TC-062 | Update triggers Realm function | Modify existing doc | Update trigger fires |
-| TC-063 | Delete triggers Realm function | Delete a doc | Trigger runs post-delete |
-| TC-064 | Function returns static value | Call function | Expected static output |
-| TC-065 | Function returns DB data | Function runs query | Result returned |
-| TC-066 | Function handles invalid input | Send null or empty | Error handled gracefully |
-| TC-067 | RBAC for function execution | Restricted role used | Access denied |
-| TC-068 | Parameterized function call | Pass arguments | Function processes correctly |
-| TC-069 | Chain functions A and B | Call A -> B | Both execute sequentially |
-| TC-070 | Long function times out | Execute long-running function | Timeout error returned |
-| TC-071 | Function returns object | Function output is object | Object returned |
-| TC-072 | Disable trigger temporarily | Trigger turned off | No execution occurs |
-| TC-073 | Trigger logs error | Force trigger failure | Error logged correctly |
-| TC-074 | Conditional logic in function | Pass condition true/false | Correct branch executes |
-| TC-075 | Check return types in function | Execute different outputs | Correct type returned |
-### Data Sync & Replication
+|TC-041|Post report to Discord|Discord webhook is configured|Report is sent to Discord channel|
+|TC-042|Malformed Discord payload|Webhook malformed|Error logged or caught|
+|TC-043|Discord message with emoji|Config uses emoji|Message sends correctly|
+|TC-044|Multiple Discord channels|Multiple webhooks exist|Message sent to all|
+|TC-045|Discord message too long|Message exceeds 2000 chars|Split into multiple messages|
+|TC-046|Webhook returns HTTP error|Discord returns 400|Error logged|
+|TC-047|Missing Discord webhook config|Config not set|Report function fails gracefully|
+|TC-048|Report with no stats|Stats array empty|No message sent|
+|TC-049|Report uses outdated names|Employee names stale|Report still renders but may be misleading|
+|TC-050|Report formatting for long names|Employee names >20 chars|Report still aligns properly|
+
+###  Configuration & Helpers
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-076 | Sync local changes to remote | Make change offline | Sync pushes update |
-| TC-077 | Remote update syncs locally | Update on server | Local reflects change |
-| TC-078 | Conflict resolution logic | Edit same field both ends | Resolution strategy applied |
-| TC-079 | Network loss during sync | Disconnect mid-sync | Retry or error shown |
-| TC-080 | Disable sync | Turn off sync | No updates transferred |
-| TC-081 | Retry sync mechanism | Simulate sync failure | Retry attempts made |
-| TC-082 | Field filter in sync | Sync with include list | Only selected fields synced |
-| TC-083 | Monitor bandwidth usage | Perform many syncs | Bandwidth stays within limits |
-| TC-084 | Auto-sync interval test | Enable auto-sync | Syncs occur at correct intervals |
-| TC-085 | Encrypted sync traffic | Sniff sync traffic | Data is encrypted |
-### UI/UX Functionality
+|TC-051|Invalid config JSON|Corrupted config file|Function throws JSON parse error|
+|TC-052|Missing optional config fields|Config missing optional fields|Function uses defaults or warns|
+|TC-053|Static config never refreshed|Config cached at startup|Cannot reflect updates unless redeployed|
+|TC-054|Helper functions crash on null|Null passed into helper|Function returns error or fallback|
+|TC-055|Wrong type in config field|Percent is string not number|Type error handled|
+|TC-056|Whitespace in config keys|Extra spaces in keys|Trimmed automatically|
+|TC-057|Schedule config key misspelled|Typo in config key|Throws error or returns empty|
+|TC-058|Roles mismatch between files|Role missing in one file|Warning logged|
+|TC-059|Bonus config percent too high|Over 100% configured|Value capped or warned|
+|TC-060|Missing Google Sheet ID|Sync function requires sheet ID|Fails gracefully with warning|
+
+### Google Sheets Integration
 |ID|Test Case Description|Precondition|Outcome|
 |-|-|-|-|
-| TC-086 | Login form loads correctly | Page is loaded | All elements visible |
-| TC-087 | Input validation on form | Enter bad input | Warnings shown |
-| TC-088 | Show/hide password toggle works | Toggle button clicked | Password visibility changes |
-| TC-089 | Navigation between views | Click menu items | Page switches correctly |
-| TC-090 | Dashboard loads after login | User logs in | Dashboard content shown |
-| TC-091 | Loading spinner shows | Start loading action | Spinner is visible |
-| TC-092 | Buttons trigger actions | Click action button | Correct action fires |
-| TC-093 | Form feedback after submit | Submit valid form | Success or error message shown |
-| TC-094 | Data table renders properly | Table loads | Data aligned & visible |
-| TC-095 | Modal open/close works | Click open/close buttons | Modal shows and hides |
-| TC-096 | Dropdown filters data | Select filter | Data updates live |
-| TC-097 | All labels translated | Open any page | Labels shown in Ukrainian |
-| TC-098 | Mobile layout responsiveness | Open on small screen | Layout adapts properly |
-| TC-099 | Theme persists after reload | Set theme | Reload keeps theme |
-| TC-100 | Session timeout redirect | Idle user for long | Redirects to login |
+|TC-061|Fetch data from Google Sheet|Sheet ID and API key configured|Data successfully fetched from sheet|
+|TC-062|Google Sheet API quota exceeded|Quota limit hit|Error is logged and retry skipped|
+|TC-063|Missing sheet tab name|Tab name not specified in config|Default or error thrown|
+|TC-064|Malformed sheet data|Sheet returns inconsistent rows|Handled with error or skipped rows|
+|TC-065|Empty Google Sheet|Sheet has no rows|Function completes without crash|
+|TC-066|Headers mismatch|Expected headers don’t match|Warning shown or mapped accordingly|
+|TC-067|Sync with read-only sheet|Sheet is not editable|Read-only access works fine|
+|TC-068|Unauthorized sheet access|No permissions|Error thrown for 403 access|
+|TC-069|Change detection from sheet|Sheet value updated|Change picked up in next sync|
+|TC-070|Multiple sheet tabs|Sheet has extra tabs|Correct tab accessed as configured|
+
+### Staff / Employees
+|ID|Test Case Description|Precondition|Outcome|
+|-|-|-|-|
+|TC-071|Parse staff roles correctly|Employee JSON file present|Roles are mapped successfully|
+|TC-072|Unknown role in JSON|Role not recognized|Handled gracefully or skipped|
+|TC-073|Duplicate staff entry|Employee name appears twice|Deduplication or warning occurs|
+|TC-074|Empty staff list|No employees in config|Handled without crash|
+|TC-075|Wrong data type for role|Role is a number not string|Throws validation error|
+|TC-076|Staff name with special characters|Name contains `@` or `-`|Parsed and shown correctly|
+|TC-077|Employee name case sensitivity|`Oksana` vs `oksana`|Handled as same or flagged|
+|TC-078|Staff record missing fields|Missing 'role' field|Error thrown or skipped|
+|TC-079|Long staff list|50+ employees|Parsed correctly without slowdown|
+|TC-080|Staff bonus override applied|Override exists in JSON|Bonus logic reflects correctly|
+
+### Data Merging & Reconciliation
+|ID|Test Case Description|Precondition|Outcome|
+|-|-|-|-|
+|TC-081|Merge multiple JSON configs|Files are properly formatted|Merged into one combined config|
+|TC-082|Conflicting keys in merge|Same key with different value|Last write wins or logged conflict|
+|TC-083|Empty file during merge|One file has no entries|Still completes without crash|
+|TC-084|Non-JSON file included|File format invalid|Throws error or skips|
+|TC-085|Merge null and non-null|Null values present|Handled safely|
+|TC-086|Merge duplicate product IDs|Same ID in different files|Handled with override or warning|
+|TC-087|Deep merge nested objects|Nested fields present|Preserves correct structure|
+|TC-088|Merge with extra unknown keys|Unexpected keys exist|Kept or ignored based on logic|
+|TC-089|Large merge with 1k+ keys|Massive config merge|Performance holds under 2s|
+|TC-090|Scheduled daily merge works|Run after 24h|Merge job runs automatically|
+
+### Miscellaneous Utilities & Admin
+|ID|Test Case Description|Precondition|Outcome|
+|-|-|-|-|
+|TC-091|Run full update pipeline|All configs and triggers valid|Entire process completes without error|
+|TC-092|Invalid cron expression|Wrong schedule in automation|Error logged clearly|
+|TC-093|Dry run mode for sync|Dry-run flag set|Sync runs without data change|
+|TC-094|Preview data before applying|Preview flag used|Shows changes without writing|
+|TC-095|CLI fails gracefully|Invalid argument passed|Helpful error shown|
+|TC-096|Timezone shift in UI vs config|Poster data UTC, config local|Converted properly|
+|TC-097|Trigger run manually|User clicks "Run"|Job initiates immediately|
+|TC-098|Logs older than 30 days purged|Log rotation enabled|Old logs deleted successfully|
+|TC-099|Function responds in under 2s|Trigger with normal data|Executes within threshold|
+|TC-100|All modules run without crash|All configs present|No uncaught exceptions|
+
 ### Defect List
 |ID|Description|Precondition|Expected Outcome|Severity|Module|
 |-|-|-|-|-|-|
-| D-001 | Login form accepts empty fields | User is on login page | Form submits without warning | High | UI/Auth |
-| D-002 | Weak passwords allowed | User attempts registration | No warning shown | High | Auth |
-| D-003 | Alerts remain untranslated | Trigger an error message | Message appears in English | Medium | UI |
-| D-004 | No spinner on long GraphQL query | User executes slow query | UI hangs without feedback | Medium | UI/GraphQL |
-| D-005 | GraphQL allows unauthenticated access | Not logged in | Query succeeds | Critical | GraphQL |
-| D-006 | Duplicate POST submissions accepted | User submits form twice | Both requests processed | Medium | HTTP API |
-| D-007 | No rate-limiting on login | Rapid login attempts | All are accepted | Critical | Auth/API |
-| D-008 | Token stored in localStorage | User logs in | Token stored insecurely | High | Auth |
-| D-009 | No field-level GraphQL restrictions | User runs query | Gets restricted data | High | GraphQL |
-| D-010 | Functions crash on null input | Call function with null param | Function fails silently | High | Functions |
-| D-011 | Raw JSON on HTTP 500 error | Trigger server error | Raw response shown | Medium | API |
-| D-012 | Unstructured logs from Realm functions | Trigger error in function | Log lacks clarity | Low | Backend |
-| D-013 | No confirmation before destructive action | Click delete | Action happens instantly | Medium | UI |
-| D-014 | Submit button not disabled during request | Click rapidly | Double request sent | Low | UI |
-| D-015 | Date/time not localized | View timestamp | Shown in UTC only | Medium | UI |
-| D-016 | Trigger doesn't fire on update | Update record | No trigger executed | High | MongoDB Trigger |
-| D-017 | No sync error UI feedback | Sync fails | User sees no warning | Medium | Sync |
-| D-018 | CSRF protection missing | Send request from another origin | Request is accepted | Critical | API |
-| D-019 | Tooltip broken in Firefox | Hover element in Firefox | Tooltip doesn’t show | Low | UI |
-| D-020 | Mobile layout breaks login view | Open login on phone | Labels overlap | High | UI |
-| D-021 | Special characters break filters | Search with `@` or `%` | No results shown | Medium | UI |
-| D-022 | GraphQL exposes `_id` fields | Query data | Internal IDs visible | Medium | GraphQL |
-| D-023 | Large API payload crashes endpoint | Send huge payload | Server crashes or hangs | High | API |
-| D-024 | Inconsistent async/await usage | Call async function | Promise unhandled | Medium | Functions |
-| D-025 | No user action audit logs | Perform changes | No activity record saved | Medium | Backend/Security |
+|D-001|Poster sync fails silently|Poster unavailable|Retry or error message shown|High|Poster API|
+|D-002|Bonus calculation accepts string input|Bonus percent is string|"NaN" or error logged|Medium|Bonus|
+|D-003|Discord webhook not validated|Webhook URL invalid|Error message or fallback|Medium|Reporting|
+|D-004|Empty sales data causes crash|Empty sales.json|Returns 0s or warning|High|Stats|
+|D-005|No validation for schedule time|End time before start|Validation error shown|High|Schedule|
+|D-006|Missing roles not logged|Role not found in config|Error or warning logged|Medium|Schedule|
+|D-007|Poster items not trimmed|Whitespace in IDs|Leads to mismatch|Low|Sync|
+|D-008|Config corruption not handled|JSON parse error|Catches and logs error|Medium|Config|
+|D-009|Discord messages exceed limit|>2000 characters|Message should split|Medium|Reporting|
+|D-010|Unknown shift types not skipped|Schedule has invalid key|Crashes or misassigns|Medium|Schedule|
+|D-011|Wrong discount calculation|Wrong math in bonus logic|Bonus miscalculated|High|Bonus|
+|D-012|No error on failed Google Sheet sync|Sheet unreachable|Should log or warn|Medium|Sheets|
+|D-013|Missing timezone support|All times UTC|Needs localtime conversion|Medium|Stats|
+|D-014|Stats calculation double-counts|Multiple entries from same sale|Should deduplicate|High|Stats|
+|D-015|Invalid percent value accepted|Negative bonus percent|Should validate input|High|Bonus|
+|D-016|Poster API error ignored|403 Forbidden returned|Should stop and log|High|Poster|
+|D-017|Stats chart breaks with nulls|Stats array has nulls|UI breaks or crashes|Medium|Stats|
+|D-018|No default value fallback|Missing optional config|Function throws error|Low|Config|
+|D-019|Multiple webhook errors not logged|Fails on all sends|No log or retry|Medium|Reporting|
+|D-020|Schedule allows >1 person per shift|Double-booked shifts|Should restrict or warn|Medium|Schedule|
+|D-021|Helper functions don’t validate input|Nulls passed in|Functions crash|Medium|Helpers|
+|D-022|No retries on Poster timeout|API call hangs|Retry should be attempted|Medium|Poster|
+|D-023|Report uses outdated names|Old employee names in config|Needs sync/update|Low|Reporting|
+|D-024|Inventory sync ignores price mismatch|Price differs in Poster|Flag or log difference|Low|Sync|
+|D-025|Static config never refreshed|Config stored on deploy|Dynamic config support needed|Medium|General|
+
 
 
 
